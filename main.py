@@ -64,6 +64,8 @@ def main() -> None:
     assert len(winner) <= 75, "benchmark cap"
     assert "\n" not in winner and not winner.startswith(('"', "'"))
     assert ranked[0]["specifics"] >= 4, "benchmark: >=3 specifics, winner carries 4+"
+    assert ranked[0]["contrast"] >= 3, "winner needs a contrast turn in its final clause"
+    assert ranked[0]["voice"] >= 2 and winner.startswith("I "), "winner needs first-person machine voice"
     assert len(CANDIDATES) >= 12 and len(set(CANDIDATES)) == len(CANDIDATES)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:

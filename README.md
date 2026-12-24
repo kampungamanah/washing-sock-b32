@@ -11,7 +11,7 @@ The washing machine's own first-person excuse for eating one sock, in one line:
 - Contrast turn in the final clause: the theft reframed as "rent"
 - Washing-machine voice: first-person confession plus spin speed and filter grudge
 
-`main.py` drafts 10 candidate lines and scores each in-program on concrete
+`main.py` drafts 12 candidate lines and scores each in-program on concrete
 specifics, contrast turn, economy, and machine voice, then writes the winner
 to `/output/entry.txt`.
 
