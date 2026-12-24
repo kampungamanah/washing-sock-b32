@@ -19,6 +19,8 @@ CANDIDATES = [
     "I kept your blue sock behind the rubber seal; consider it my pension.",
     "I ate the small sock at 900 RPM; the big towels bullied me into it.",
     "Your sock is in my drain pump now; revenge for every coin you left me.",
+    "I ate the left sock at 800 RPM on Sunday; the right one pays double.",
+    "One ankle sock, 30-degree wash, gone; consider it hush money, quietly.",
 ]
 
 SPECIFIC_PATTERNS = [
@@ -61,6 +63,8 @@ def main() -> None:
     assert 1 <= len(winner) <= 160, "brief cap"
     assert len(winner) <= 75, "benchmark cap"
     assert "\n" not in winner and not winner.startswith(('"', "'"))
+    assert ranked[0]["specifics"] >= 4, "benchmark: >=3 specifics, winner carries 4+"
+    assert len(CANDIDATES) >= 12 and len(set(CANDIDATES)) == len(CANDIDATES)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(winner + "\n")
